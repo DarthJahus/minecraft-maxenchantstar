@@ -13,16 +13,23 @@ public class ClientNetworking {
     private static Map<Identifier, Integer> serverMaxLevels = null;
 
     public static void init() {
-        ClientPlayNetworking.registerGlobalReceiver(EffectiveMaxLevelsPayload.ID, (payload, context) -> {
-            if (payload.protocolVersion() != EffectiveMaxLevelsPayload.EXPECTED_PROTOCOL_VERSION) {
-                MaxEnchantStarClient.LOGGER.warn(
-                        "Received nomaxenchant:effective_max_levels with unexpected protocol version {} (expected {}); ignoring",
-                        payload.protocolVersion(), EffectiveMaxLevelsPayload.EXPECTED_PROTOCOL_VERSION);
-                serverMaxLevels = null;
-                return;
-            }
-            serverMaxLevels = Collections.unmodifiableMap(new HashMap<>(payload.maxLevels()));
-        });
+        ClientPlayNetworking.registerGlobalReceiver(EffectiveMaxLevelsPayload.ID, (payload, context) ->
+                acceptServerLevels(payload.protocolVersion(), payload.maxLevels()));
+    }
+
+    /**
+     * Called by our own receiver, or by NoMaxEnchant (reflection) if that mod
+     * registered the payload first.
+     */
+    public static void acceptServerLevels(int protocolVersion, Map<Identifier, Integer> maxLevels) {
+        if (protocolVersion != EffectiveMaxLevelsPayload.EXPECTED_PROTOCOL_VERSION) {
+            MaxEnchantStarClient.LOGGER.warn(
+                    "Received nomaxenchant:effective_max_levels with unexpected protocol version {} (expected {}); ignoring",
+                    protocolVersion, EffectiveMaxLevelsPayload.EXPECTED_PROTOCOL_VERSION);
+            serverMaxLevels = null;
+            return;
+        }
+        serverMaxLevels = Collections.unmodifiableMap(new HashMap<>(maxLevels));
     }
 
     public static Integer getServerMaxLevel(Identifier enchantmentId) {
