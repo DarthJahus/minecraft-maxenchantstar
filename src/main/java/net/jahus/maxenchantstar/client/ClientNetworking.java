@@ -1,6 +1,6 @@
-package net.jahus.maxenchant.client;
+package net.jahus.maxenchantstar.client;
 
-import net.jahus.maxenchant.network.EffectiveMaxLevelsPayload;
+import net.jahus.maxenchantstar.network.EffectiveMaxLevelsPayload;
 import net.minecraft.resources.Identifier;
 
 import java.util.Collections;
