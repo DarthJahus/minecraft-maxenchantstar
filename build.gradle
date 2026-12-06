@@ -67,3 +67,7 @@ publishing {
 	repositories {
 	}
 }
+
+tasks.named('jar', Jar).configure {
+	archiveClassifier.set('fabric')
+}
