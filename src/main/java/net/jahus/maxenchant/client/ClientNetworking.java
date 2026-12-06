@@ -1,6 +1,5 @@
 package net.jahus.maxenchant.client;
 
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.jahus.maxenchant.network.EffectiveMaxLevelsPayload;
 import net.minecraft.resources.Identifier;
 
@@ -11,11 +10,6 @@ import java.util.Map;
 public class ClientNetworking {
 
     private static Map<Identifier, Integer> serverMaxLevels = null;
-
-    public static void init() {
-        ClientPlayNetworking.registerGlobalReceiver(EffectiveMaxLevelsPayload.ID, (payload, context) ->
-                acceptServerLevels(payload.protocolVersion(), payload.maxLevels()));
-    }
 
     /**
      * Called by our own receiver, or by NoMaxEnchant (reflection) if that mod
