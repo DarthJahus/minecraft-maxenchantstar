@@ -1,6 +1,6 @@
-package net.jahus.maxenchant.client;
+package net.jahus.maxenchantstar.client;
 
-import net.jahus.maxenchant.network.EffectiveMaxLevelsPayload;
+import net.jahus.maxenchantstar.network.EffectiveMaxLevelsPayload;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
@@ -19,7 +19,7 @@ import org.slf4j.LoggerFactory;
  */
 @Mod(MaxEnchantStarClient.MOD_ID)
 public class MaxEnchantStarClient {
-    public static final String MOD_ID = "maxenchant";
+    public static final String MOD_ID = "maxenchantstar";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
     public MaxEnchantStarClient(IEventBus modBus) {

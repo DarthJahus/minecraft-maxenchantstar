@@ -1,4 +1,4 @@
-package net.jahus.maxenchant.network;
+package net.jahus.maxenchantstar.network;
 
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;

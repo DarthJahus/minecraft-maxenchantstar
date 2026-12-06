@@ -1,8 +1,8 @@
-package net.jahus.maxenchant.client.mixin;
+package net.jahus.maxenchantstar.client.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import net.jahus.maxenchant.client.ClientNetworking;
+import net.jahus.maxenchantstar.client.ClientNetworking;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.ChatFormatting;
@@ -24,20 +24,20 @@ public class EnchantmentMixin {
     @WrapMethod(
             method = "getFullname(Lnet/minecraft/core/Holder;I)Lnet/minecraft/network/chat/Component;"
     )
-    private static Component maxenchant$appendStarIfMaxed(
+    private static Component maxenchantstar$appendStarIfMaxed(
             Holder<Enchantment> entry,
             int level,
             Operation<Component> original
     ) {
         Component name = original.call(entry, level);
 
-        if (!maxenchant$isMaxed(entry, level)) {
+        if (!maxenchantstar$isMaxed(entry, level)) {
             return name;
         }
         return name.copy().append(Component.literal(STAR).withStyle(ChatFormatting.YELLOW));
     }
 
-    private static boolean maxenchant$isMaxed(Holder<Enchantment> entry, int level) {
+    private static boolean maxenchantstar$isMaxed(Holder<Enchantment> entry, int level) {
         return entry.unwrapKey()
                 .map(key -> {
                     Integer serverMax = ClientNetworking.getServerMaxLevel(key.identifier());

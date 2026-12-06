@@ -79,7 +79,7 @@ jar {
 		rename { "${it}_${archives_base_name}" }
 	}
 	manifest {
-		attributes(['MixinConfigs': 'maxenchant.client.mixins.json'])
+		attributes(['MixinConfigs': 'maxenchantstar.client.mixins.json'])
 	}
 }
 
