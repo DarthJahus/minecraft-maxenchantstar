@@ -11,10 +11,15 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Client-only. Same payload channel as NoMaxEnchant Forge:
- * {@code nomaxenchant:effective_max_levels}, protocol 1.
- * NoMaxEnchant does not open this channel when this mod is present;
- * it sends through {@link #channel}.
+ * Client-only. Registers the vanilla CustomPacketPayload
+ * {@code nomaxenchant:effective_max_levels} (protocol 1) so a Fabric/Neo/Forge
+ * server can push effective max levels.
+ * <p>
+ * On Forge, {@link ChannelBuilder#payloadChannel()} is the only supported way to
+ * hook the shared StreamCodec into the connection (without it the packet is a
+ * DiscardedPayload). Wire format stays identical to Fabric/Neo.
+ * NoMaxEnchant does not open this channel when this mod is present; it sends
+ * through {@link #channel}.
  */
 @Mod(MaxEnchantStarClient.MOD_ID)
 public class MaxEnchantStarClient {
