@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "id": "maxenchant",
+  "id": "maxenchantstar",
   "version": "${version}",
   "name": "Max Enchant Star",
   "description": "Marks enchantments at their maximum level with a star wherever their name is displayed. Uses nomaxenchant's effective_max_levels channel when available; otherwise falls back to the local vanilla registry.",
@@ -11,16 +11,16 @@
     "issues": "https://github.com/DarthJahus/minecraft-maxenchantstar/issues"
   },
   "license": "Apache-2.0",
-  "icon": "assets/maxenchant/icon.png",
+  "icon": "assets/maxenchantstar/icon.png",
   "environment": "client",
   "entrypoints": {
     "client": [
-      "net.jahus.maxenchant.client.MaxEnchantStarClient"
+      "net.jahus.maxenchantstar.client.MaxEnchantStarClient"
     ]
   },
   "mixins": [
     {
-      "config": "maxenchant.client.mixins.json",
+      "config": "maxenchantstar.client.mixins.json",
       "environment": "client"
     }
   ],

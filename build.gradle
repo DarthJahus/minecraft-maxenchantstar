@@ -17,7 +17,7 @@ loom {
 	splitEnvironmentSourceSets()
 
 	mods {
-		"maxenchant" {
+		"maxenchantstar" {
 			sourceSet sourceSets.main
 			sourceSet sourceSets.client
 		}
